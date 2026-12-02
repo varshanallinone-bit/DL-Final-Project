@@ -299,7 +299,7 @@ def ocr(file:UploadFile=File(...),authorization:str=Header(default='')):
  if role(authorization)!='resident':raise HTTPException(403,'Resident only.')
  b=file.file.read(8_000_001);require(len(b)<=8_000_000,'Maximum file size 8 MB.')
  try:
-  im=Image.open(io.BytesIO(b));require(im.width*im.height<=16_000_000,'Image dimensions too large.');im.thumbnail((1800,1800));raw=pytesseract.image_to_string(im.convert('RGB'),lang='eng',config='--psm 6',timeout=20)
+  im=Image.open(io.BytesIO(b));require(im.width*im.height<=16_000_000,'Image dimensions too large.');im.thumbnail((1200,1600));raw=pytesseract.image_to_string(im.convert('L'),lang='eng',config='--oem 1 --psm 6',timeout=60)
  except HTTPException:raise
  except pytesseract.TesseractNotFoundError:raise HTTPException(503,'Install Tesseract OCR and restart the server.')
  except Exception as e:raise HTTPException(422,'OCR failed: '+str(e)[:160])
