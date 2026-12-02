@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: nivasconnect
+    runtime: docker
+    plan: standard
+    healthCheckPath: /healthz
+    dockerfilePath: ./Dockerfile
+    disk:
+      name: nivas-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NIVAS_PUBLIC
+        value: '1'
+      - key: NIVAS_ADMIN_EMAIL
+        sync: false
+      - key: NIVAS_ADMIN_PASSWORD
+        sync: false
+      - key: NIVAS_DB_PATH
+        value: /app/data/nivas.db

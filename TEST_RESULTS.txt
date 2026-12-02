@@ -1,0 +1,50 @@
+NivasConnect V2.1 — actual local test outputs
+Run separately on temporary SQLite databases. Browser test uses a TestClient HTTP bridge (direct navigation restricted).
+
+test_complete (__main__.Workflows.test_complete) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.713s
+
+OK
+PASS 1 bootstrap admin, empty database
+PASS 2 dynamic registration, duplicate and pending approval
+PASS 3 admin approval and security provisioning
+PASS 4 authentication and role access
+PASS 5 cross-resident isolation
+PASS 6 calendar reschedule/cancel
+PASS 7 actual OCR on fictional sample screenshot
+PASS 8 order privacy and scheduling
+PASS 9 automatic gate context
+PASS 10 gate to correct resident
+PASS 11 approval + token validation
+PASS 12 real CNN inference 6.58 31.5
+PASS 13 scoped doorbell, arrival link, response
+PASS 14 delivery lifecycle
+PASS 15 maintenance workflow
+PASS 16 community update
+PASS 17 profile and password revocation
+PASS 18 persistent data and account after app reload
+PASS 19 deactivation and logout
+test_lifecycle (__main__.TestV21.test_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.290s
+
+OK
+PASS 1 two orders; guard sees correct order IDs and instructions, not private product/contact
+PASS 2 guard photo and personalised arrival notification
+PASS 3 two-way stored chat, unread counts, owner isolation, invalid reference and admin rejection
+PASS 4 gate handover, only resident closes receipt, order state synced
+PASS 5 issued unique token, bad/reused token rejected
+PASS 6 external ring only, actual server inference, correct resident and response
+PASS 7 courier checkout does not close delivery; resident confirms afterward
+PASS 8 maintenance appointment, gate, doorbell, completion and checkout
+PASS 9 pre-approved guest and gate checkout
+PASS 10 independent notification read status
+PASS 11 durable chat, orders and session after app reload
+PASS UI 1 order creation, guard photo, resident approval and pass validation
+PASS UI 2 external doorbell, actual CNN, resident response, receipt and checkout
+PASS UI 3 separate browser sessions, two-way chat, resident isolation
+
+Not verified: Render/Docker deployment, real webcam hardware, external YuNet/SFace/PackDet model downloads and inference, native mobile push, real-world low-light/haze accuracy. CNN and Tesseract ran locally; Haar fallback used when YuNet absent. No fake detection results.

@@ -1,0 +1,2 @@
+httpx==0.28.1
+# Optional browser integration: pip install playwright, then install Chromium.

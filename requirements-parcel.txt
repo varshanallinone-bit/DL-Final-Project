@@ -1,0 +1,2 @@
+# CPU torch and torchvision must be installed first. Non-commercial PackDet checkpoint.
+ultralytics==8.3.230

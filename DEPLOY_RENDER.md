@@ -1,0 +1,24 @@
+# Deploy V2.1 to Render (academic prototype)
+
+## Recommended: persistent, package-enabled deployment
+1. Extract the ZIP. Upload the **contents of the NivasConnect directory** to a new private GitHub repository (Dockerfile and render.yaml must be at repository root). Do not commit database files, passwords, personal visitor images, or downloaded weights.
+2. In Render Dashboard create a **Blueprint**, connect the repository, review the `render.yaml` plan and disk configuration, and enter `NIVAS_ADMIN_EMAIL` and `NIVAS_ADMIN_PASSWORD` when prompted. Choose a unique 10+ character password (prefer 16+). The admin is created in the database on first boot, not hardcoded; subsequent starts do not reset that account.
+3. The included Blueprint requests **paid Standard compute and a paid 1 GB persistent disk** at `/app/data`. Review actual price and obtain team approval before applying. The larger package checkpoint and CPU PyTorch need more memory than a typical free instance; Standard is a suggested starting point, not a verified memory guarantee. Do not use a public instance with real resident data. Use fictional/test information and consenting volunteers only.
+4. Docker installs Tesseract and English data, CPU PyTorch and Ultralytics, verifies and downloads YuNet, SFace and the academic PackDet weights, builds the frontend and serves it over HTTPS. No custom build or start command is necessary. Health path `/healthz`. If using a manual Web Service select Docker; set `NIVAS_DB_PATH=/app/data/nivas.db`, attach disk to `/app/data`, set admin variables, and leave Docker command blank. Single worker only.
+5. Open the service URL. Sign in with your admin email/password. In **User Management**, create a security account. On the login screen, create two resident accounts with different emails and flats, approve both as administrator, and sign in as each. Use separate browser profiles for simultaneous users.
+6. Run the acceptance checklist below. A successful deploy is not proof of successful vision inference.
+
+## Free/low-memory fallback (NOT durable cloud storage)
+If the team cannot pay, create a manual Docker Web Service on the free tier. Set `ENABLE_PARCEL=0` as a Docker build argument using Render's build-time environment configuration, omit the disk, and set the admin variables. Alternatively change the Dockerfile default `ARG ENABLE_PARCEL=0` before pushing. Face models still download by default; to disable downloads only if necessary, set `DOWNLOAD_FACE_MODELS=0`. Without those weights the corresponding DL feature is unavailable; no fake predictions. Local SQLite may be reset on restart/redeploy. Use only test records; a paid disk is needed for durable cloud SQLite. Free service limits, pricing and sleep behavior can change. Official docs: https://render.com/docs/disks and https://render.com/docs/blueprint-spec .
+
+## Deployment acceptance checklist (perform after build)
+- GET `/healthz`: version 2.1. Check admin and two newly created/approved residents; confirm account B cannot see account A's record.
+- Admin creates guard; guard registers expected arrival for correct resident; resident approves; issued pass visible to resident and guard; guard physically verifies and validates token and checks in.
+- Upload sample order screenshot: OCR must read actual text, resident confirms fields. Check schedule editing/cancel and guard suggestions.
+- Upload consented low-light photograph; click Enhance with CNN. Click Check image / objects: confirm YuNet and PackDet outputs if installed. Compare two consented references; no automatic access decision. Try different photos and note limitations.
+- From Security → Doorbell Station, ring with a separate doorstep photo and linked active visit; resident receives in-app event and responds. Verify receipt closure after gate handover or doorstep, private chat in both directions, and unread notifications. Check service appointments, notices, activity search, password change.
+- Refresh/restart paid disk service; accounts and data must persist. Test webcam only on localhost or HTTPS, with permission.
+- Record deployment URL, screenshots, actual outputs and latency. If model files or inference fail, record failure; do not claim they passed.
+
+## Known hosting risks
+Network egress is needed during build. Downloads are checksum validated and fail closed. PackDet is a 144 MB PyTorch checkpoint, non-commercial CC BY-NC 4.0; inference may need larger memory/CPU, and its compatibility has not been verified here. A free deployment without package model still demonstrates OCR and actual trained CNN. Persistent disk is not backup; keep local backup. The prototype has no email service, external delivery platform APIs, or real door-lock control. Do not collect real personal/biometric data on a public academic deployment.

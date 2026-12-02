@@ -1,0 +1,13 @@
+.git
+__pycache__
+**/__pycache__
+*.db
+*.db-*
+.env
+.venv
+venv
+data
+screenshots
+models/*.tmp
+models/*.onnx
+models/parcel.pt
